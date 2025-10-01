@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STREET BITES</title>
+    <Link rel="stylesheet" href="pstyle.css">
+</head>
+<body>
+     <header>
+        <nav>
+            <a href="index2.html">
+                <img class="img-logo" width="100" height="100" src="IMG/Logostreet.jpg" alt="Logo de la cocina" />
+
+            </a>
+            <ul>
+                
+                <li><a href="index2.html">INICIO</a></li>
+                <li><a href="menu.html">MENÚ</a></li>
+                <li><a href="bebida.html">BEBIDAS</a></li>
+                <li><a href="pedido.html">DOMICILIO</a></li>
+                <li><a href="nosotros.html">NOSOTROS</a></li>
+
+            </ul>
+        </nav>
+    </header>
+    <br>
+    <br>
+    <section class="pedido-container">
+    <h2>Realiza tu Pedido a Domicilio</h2>
+    
+    <form action="/enviar-pedido" method="POST" class="form-pedido">
+        
+        <fieldset>
+            <legend> Tu Pedido</legend>
+            
+            <div class="form-group">
+                <label for="plato-principal">Plato Principal:</label>
+                <select id="plato-principal" name="plato-principal" required>
+                    <option value="">-- Selecciona un plato --</option>
+                    <option value="salmon">Salmón a la Plancha ($18.99)</option>
+                    <option value="carbonara">Pasta Carbonara ($15.00)</option>
+                    <option value="tostadas">Tostadas de Aguacate ($10.00)</option>
+                </select>
+            </div>
+            <div>
+                <label for="acompanamiento">Acompañamiento:</label>
+                <select id="acompanamiento" name="acompanamiento" required>
+                    <option value="">-- Selecciona un acompañamiento --</option>
+                    <option value="ensalada">Ensalada Mixta ($5.00)</option>
+                    <option value="papas">Papas Fritas ($4.00)</option>
+                    <option value="sopa">Sopa del Día ($6.00)</option>
+                </select>
+            </div>
+            <div>
+                <label for="bebida">Bebida:</label>
+                <select id="bebida" name="bebida" required>
+                    <option value="">-- Selecciona una bebida --</option>
+                    <option value="agua">Agua Mineral ($2.00)</option>
+                    <option value="refresco">Refresco ($3.00)</option>
+                    <option value="jugo">Jugo Natural ($4.00)</option>
+                </select>
+
+            </div>
+            
+            <div class="form-group">
+                <label for="cantidad">Cantidad:</label>
+                <input type="number" id="cantidad" name="cantidad" min="1" value="1" required>
+            </div>
+            <div>
+                <label for="metodo-pago">Metodo de pago:</label>
+                <select id="metodo-pago" name="metodo-pago" required>
+                    <option value="">-- Selecciona un método de pago --</option>
+                    <option value="tarjeta">Tarjeta de Crédito/Débito</option>
+                    <option value="efectivo">Efectivo</option>
+                    <option value="paypal">PayPal</option>
+                    <option value="tranferencia">Transferencia</option>
+                </select>
+                
+            </div>
+            
+            <div class="form-group">
+                <label for="notas">Notas / Especificaciones:</label>
+                <textarea id="notas" name="notas" rows="3" placeholder="Ej: Sin cebolla, extra picante, etc."></textarea>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Datos de Entrega</legend>
+            
+            <div class="form-group">
+                <label for="nombre">Nombre Completo:</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="telefono">Teléfono:</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="Ej: 555-123-4567" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="direccion">Dirección de Envío:</label>
+                <input type="text" id="direccion" name="direccion" placeholder="Calle, número, colonia..." required>
+            </div>
+            
+            <div class="form-group">
+                <label for="referencia">Referencias:</label>
+                <input type="text" id="referencia" name="referencia" placeholder="Color de casa, frente a parque, etc.">
+            </div>
+        </fieldset>
+
+        <button type="submit" class="btn-submit">Confirmar Pedido</button>
+        
+    </form>
+</section>
+</body>
+<footer>
+    <p>&copy; 2025 STREET BITES. Todos los derechos reservados.</p>
+    <em>
+        Diseñado:JUAN JOSÉ MAZO ARISTIZABAL
+    </em>
+    
+    <div class="footer-container">
+        
+        <div class="footer-col footer-nav">
+            <h3>Enlaces Rápidos</h3>
+            <ul>
+                <li><a href="index2.html">Inicio</a></li>
+                <li><a href="menu.html">Menú Completo</a></li>
+                <li><a href="pedido.html">Hacer Pedido</a></li>
+                <li><a href="nosotros.html">Sobre Nosotros</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-col footer-contacto">
+            <h3>Contacto y Ubicación</h3>
+            <p><strong>Dirección:</strong> Calle 45A # 23-10, Centro</p>
+            <p><strong>Teléfono:</strong> (555) 123-4567</p>
+            <p><strong>Email:</strong> info@streetfood.com</p>
+            <p class="copyright">© 2025 Street Food. Todos los derechos reservados.</p>
+        </div>
+
+     <footer>
+    <div class="footer-container">
+        
+        <div class="footer-col footer-social">
+            <h3>Síguenos</h3>
+            <div class="social-links">
+                
+                <a href="URL-DE-TU-FACEBOOK" target="_blank" class="social-icon">
+                    <img src="IMG/facebook.png" alt="Facebook" class="social-img">
+                </a>
+                
+                <a href="URL-DE-TU-INSTAGRAM" target="_blank" class="social-icon">
+                    <img src="IMG/instragram.jpg" alt="Instagram" class="social-img">
+                </a>
+                
+                <a href="URL-DE-TU-TWITTER" target="_blank" class="social-icon">
+                    <img src="IMG/xlogo.webp" alt="Twitter" class="social-img">
+                </a>
+                
+            </div>
+        </div>
+
+    </div>
+    <div class="copyright-area">
+        <p class="copyright">© 2025 Street Food. Todos los derechos reservados.</p>
+    </div>
+</footer>
+</html>

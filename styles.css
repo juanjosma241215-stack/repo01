@@ -1,0 +1,115 @@
+/* ========================================================== */
+/* ESTILOS GLOBALES Y DEL CUERPO (BODY) */
+/* ========================================================== */
+body {
+    /* --- FONDO Y VISUALES (Afectan al fondo de la página) --- */
+    background-color: rgb(0, 0, 0);       /* Color de fondo base (negro). */
+    
+    /* Nota: Si no hay una 'background-image' definida, las siguientes reglas no tienen efecto visible. */
+    background-size: cover;               /* La imagen de fondo cubre todo el elemento. */
+    background-position: center;          /* Centra la imagen de fondo. */
+    background-repeat: no-repeat;         /* Evita que la imagen se repita. */
+    background-attachment: fixed;         /* La imagen de fondo permanece fija al hacer scroll. */
+    
+    /* El 'backdrop-filter' y la 'opacity' en el <body> afectan a *todo* el contenido.
+     * Se recomienda aplicar estos efectos a un elemento contenedor interno si solo se busca afectar el fondo. */
+    backdrop-filter: blur(5px);           /* Aplica un desenfoque al fondo (detrás del body). */
+    opacity: 0.95;                        /* Hace todo el cuerpo (incluyendo texto) ligeramente transparente. */
+
+    /* --- LAYOUT Y SCROLL (CLAVE: Permite que la página haga scroll) --- */
+    min-height: 100vh;                    /* Asegura que el cuerpo ocupe al menos la altura completa de la ventana. */
+    margin: 0;                            /* Elimina el margen predeterminado del navegador. */
+    padding: 0;                           /* Elimina el padding predeterminado. */
+    box-sizing: border-box;               /* Asegura que padding y borde se incluyan en el tamaño total. */
+    
+    /* Propiedades ELIMINADAS del <body> por conflicto:
+     * - height: 100vh; (Fija el cuerpo a la ventana, impidiendo el scroll si el contenido es mayor).
+     * - display: flex;, justify-content, align-items, etc. (Centrarían *todo* el contenido, interfiere con un layout estándar).
+     * - max-width: 1500px; y margin: auto; (Limitarían el ancho de la página, lo cual no es típico para el <body>).
+     * - border, border-radius, box-shadow: (Generalmente se aplican a un contenedor, no al <body> completo).
+     * - padding-top: 100px; (Crea un gran espacio superior innecesario). */
+
+    /* --- TIPOGRAFÍA (Estilos que se aplican a todo el texto) --- */
+    font-family: Arial, sans-serif;       /* Fuente principal. */
+    font-weight: 300;                     /* Texto delgado o liviano. */
+    line-height: 1.6;                     /* Espaciado entre líneas para mejor lectura. */
+    word-spacing: 2px;                    /* Espacio adicional entre palabras. */
+    color: aliceblue;                     /* Color de texto principal. */
+    
+    /* Nota: Estas propiedades de texto aplicadas al <body> afectan a *todo* el texto
+     * y generalmente se limitan a encabezados o elementos específicos. */
+    text-transform: capitalize;           /* Pone en mayúscula la primera letra de CADA palabra. */
+    text-decoration: underline;           /* Subraya TODO el texto (generalmente solo se usa en enlaces). */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Sombra sutil para el texto. */
+    text-align: center;                   /* Centra el texto horizontalmente en toda la página. */
+}
+
+/* ========================================================== */
+/* ESTILOS DE ENCABEZADOS Y PÁRRAFOS */
+/* ========================================================== */
+h1 {
+    color: rgb(184, 81, 12);              /* Color de encabezado (Naranja quemado). */
+    font-size: 36px;                      
+    margin-bottom: 20px;                  /* Espacio debajo del título. */
+}
+
+p {
+    color: rgb(211, 63, 5);               /* Color de párrafo (Rojo/Naranja brillante). */
+                        
+    margin-top: 10px;                     /* Espacio encima del párrafo. */
+}
+
+/* ========================================================== */
+/* ESTILOS DE BOTÓN (.button) */
+/* ========================================================== */
+.button {
+    /* --- FONDO Y COLOR --- */
+    
+    color: #000;                          /* Texto: Negro (para asegurar contraste visible). */
+    
+    /* --- RELLENO Y TAMAÑO --- */
+    font-size: 18px;                      /* Tamaño de la fuente del texto. */
+    
+    /* --- INTERACTIVIDAD --- */
+    cursor: pointer;                      /* Cambia el cursor a una mano (indica que se puede hacer clic). */
+}
+
+/* Nota: Asegúrate de que las reglas para :hover y :active de tu botón
+* también estén presentes en tu archivo CSS para la interacción:
+*
+* button:hover { ... }
+* button:active { ... }
+*/
+
+/* Estado al pasar el ratón (Hover) */
+.button:hover {
+    background-color: rgb(11, 11, 59);   /* Fondo azul oscuro al pasar el ratón. */
+    color: white;                         /* Texto blanco para contraste. */
+}
+
+/* Estado al hacer clic (Active) */
+.button:active {
+    background-color: lightblue;          /* Fondo azul claro mientras se presiona. */
+}
+
+/* ========================================================== */
+/* ESTILOS DE ENLACES (<a>) */
+/* ========================================================== */
+a {
+    text-decoration: none;                /* Elimina el subrayado predeterminado. */
+}
+
+a:hover {
+    text-decoration: underline;           /* Subraya el enlace al pasar el ratón. */
+}
+
+a:visited {
+    color: purple;                        /* Color para enlaces ya visitados. */
+}
+
+a:active {
+    color: rgb(9, 22, 145);               /* Color mientras se hace clic. */
+}
+
+    
+

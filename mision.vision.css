@@ -1,0 +1,322 @@
+/* ========================================================== */
+/* ESTILOS GLOBALES Y DEL CUERPO (BODY) */
+/* ========================================================== */
+body {
+    font-family: cursive;            /* Fuente tipográfica con estilo "cursivo". */
+    font-weight: 300;                /* Peso de la fuente: delgado o ligero. */
+    background-color: rgb(0, 0, 0);  /* Color de fondo: negro. */
+    color: rgb(240, 238, 238);       /* Color de texto principal: gris muy claro. */
+    line-height: 1.6;                /* Espaciado entre líneas para mejor lectura. */
+    font-size: 18px;                 /* Tamaño de fuente base. */
+    margin: 0;                       /* Elimina los márgenes predeterminados del navegador. */
+    box-sizing: border-box;          /* Asegura que el padding no cause un scrollbar horizontal. */
+    
+    /* ELIMINADO: padding-top: 100px;
+    * Se ha movido la compensación a la etiqueta <main> para mayor control. */
+}
+
+/* Compensación de la barra de navegación fija */
+main {
+    padding-top: 100px; /* CLAVE: Empuja el contenido principal 100px hacia abajo, despejando la barra NAV. */
+    margin-top: 0;
+}
+
+/* ========================================================== */
+/* ESTILOS DE NAVEGACIÓN (NAVBAR) */
+/* ========================================================== */
+nav {
+    display: flex;                   /* Usa Flexbox para la alineación interna. */
+    align-items: center;             /* Centra verticalmente el logo y la lista. */
+    justify-content: space-between;  /* Espacio entre el logo y los enlaces. */
+    width: 100%;                     /* Ocupa todo el ancho. */
+    height: 100px;                   /* Altura fija de la barra. */
+    background-color: rgb(11, 12, 12); /* Color de fondo (negro oscuro). */
+    position: fixed;                 /* Fija la barra en la posición de la ventana. */
+    top: 0;                          /* Se pega a la parte superior. */
+    left: 0;                         /* Se pega a la parte izquierda. */
+    z-index: 10;                     /* Asegura que esté por encima de otros elementos. */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra sutil. */
+    padding: 0 5%;                   /* Relleno horizontal para la barra. */
+}
+
+nav ul {
+    padding: 0;                      /* Elimina relleno predeterminado. */
+    margin: 0;                       /* Elimina margen predeterminado. */
+    display: flex;                   /* Alinear los ítems de la lista horizontalmente. */
+    align-items: center;             
+    /* float: none; - Anulada. No necesaria en Flexbox. */
+}
+
+nav ul li {
+    list-style-type: none;           /* Elimina las viñetas. */
+    display: block;                  
+    transition: 0.8s all;            /* Transición suave para efectos hover. */
+    padding: 10px 20px;              /* Relleno interno del "botón". */
+    background-color: #e3e3ec;       /* Fondo gris claro/blanco sucio. */
+    margin: 0px 10px;                /* Margen entre botones. */
+    border-radius: 20px;             /* Bordes redondeados. */
+}
+
+nav ul li:hover {
+    background-color: #f5a26a;       /* Naranja suave al pasar el ratón. */
+    transform: scale(1.1);           /* Efecto de "zoom". */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+    text-align: center;              
+}
+
+nav ul li a {
+    text-decoration: none;           /* Elimina el subrayado. */
+    color: #333;                     /* Color de texto oscuro para mayor contraste. */
+}
+
+a:visited {
+    color: #1400bb;                  /* Color del enlace después de ser visitado. */
+}
+
+a:active {
+    color: #021050;                  /* Color del enlace mientras se hace clic. */
+}
+
+.img-logo {
+    width: 100px;                    /* Ancho fijo para el logo. */
+    height: 100px;                   /* Altura fija. */
+    /* padding-left: 5%; - Anulada. Se maneja con el padding del NAV. */
+}
+
+/* REGLAS ELIMINADAS: Se han quitado .mision y .vision porque copiaban los estilos
+* de navegación fija y causaban superposición. Si son bloques de contenido, deben
+* ser eliminadas o reescritas sin 'position: fixed;'. */
+
+
+/* ========================================================== */
+/* ESTILOS DE LA SECCIÓN DE COMIDA (Menú de Perros) */
+/* ========================================================== */
+.food-section {
+    padding: 20px;                   /* Relleno interno. */
+    background: #161515;             /* Color de fondo de la sección. */
+    min-height: 80vh;                /* Altura mínima. */
+    text-align: center;              
+    font-family: Arial, sans-serif;  
+    color: rgb(240, 238, 238);       /* Asegura el color de texto claro. */
+    max-width: 1200px;               
+    margin: 0 auto;                  /* Centra la sección horizontalmente. */
+    padding-bottom: 50px;            
+    box-sizing: border-box;
+}
+
+.food-section h1 {
+    margin-bottom: 20px;             
+    color: #e67e22;                  /* Naranja llamativo. */
+}
+
+/* Contenedor Flexbox para alinear las tarjetas */
+.food-container {
+    display: flex;                   /* Habilita Flexbox. */
+    flex-wrap: wrap;                 /* Permite el salto de línea. */
+    justify-content: center;         /* Centra las tarjetas. */
+    gap: 20px;                       /* Espacio entre tarjetas. */
+    align-items: stretch;            /* CLAVE: Asegura que todas las tarjetas tengan la misma altura. */
+}
+
+/* Estilos de cada tarjeta de comida */
+.food-card {
+    background: #fff;                /* Fondo blanco. */
+    color: #333;                     
+    border-radius: 10px;             
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+    width: 300px;                    /* Ancho fijo. */
+    padding: 15px;                   
+    text-align: center;              
+    transition: transform 0.3s, box-shadow 0.3s; 
+    
+    /* CLAVE PARA ALINEACIÓN VERTICAL DE CONTENIDO (Botón en el fondo) */
+    display: flex;                   /* Habilita Flexbox dentro de la tarjeta. */
+    flex-direction: column;          /* Apila el contenido verticalmente. */
+}
+
+.food-card:hover {
+    transform: translateY(-10px);    
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2); 
+}
+
+.food-card img {
+    width: 100%;                     
+    height: 200px;                   
+    object-fit: cover;               
+    border-radius: 10px;             
+}
+
+/* ========================================================== */
+/* ESTILOS DE <DETAILS> / <SUMMARY> (Toggle de información) */
+/* ========================================================== */
+
+/* Estilos para el botón SUMMARY (que actúa como tu botón 'Ver más') */
+.info-detalles summary {
+    list-style: none; /* Elimina la flecha predeterminada del navegador. */
+    cursor: pointer;  
+    text-align: center;
+    
+    /* CLAVE PARA ALINEAR BOTONES: Empuja el botón al final de la tarjeta */
+    margin-top: auto; /* Esto garantiza que los botones se alineen en la parte inferior de las tarjetas de igual altura. */
+    margin-bottom: 0;
+    
+    /* Estilos visuales del botón */
+    padding: 8px 16px;              
+    background: #ee9b47;             
+    border: none;                    
+    border-radius: 8px;              
+    color: #000;                     
+    font-weight: bold;               
+    display: block; 
+}
+
+/* Estilos para el contenido que se despliega */
+.info-extra-contenido {
+    margin-top: 5px;
+    background: #f1b86d;             
+    border-radius: 8px;              
+    padding: 10px;                   
+    color: #333;                     
+}
+
+/* Estilos para el botón 'Volver' */
+.btn-volver {
+    display: inline-block;           
+    margin: 30px auto 30px 0; /* Ajusta el margen si quieres que esté a la izquierda */
+    padding: 15px 40px;              
+    background: #f3f2f1;             
+    font-weight: bold;               
+    border: none;
+    border-radius: 25px;             
+    text-decoration: none;           
+    font-size: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: background 0.3s;
+    color: #333;                     
+}
+
+.btn-volver:hover {
+    background: #f0a925;             
+}
+
+
+/* ========================================================== */
+/* ESTILOS DEL FOOTER PRINCIPAL */
+/* ========================================================== */
+footer {
+    background-color: #111;          /* Fondo oscuro. */
+    color: #f1f1f1;                  /* Texto claro. */
+    padding: 40px 20px 0;            
+    font-family: Arial, sans-serif;
+}
+
+.footer-container {
+    display: flex;                   /* Habilita la alineación horizontal. */
+    justify-content: space-around;   /* Distribuye el espacio. */
+    align-items: flex-start;         
+    max-width: 1200px;               
+    margin: 0 auto;                  /* Centra. */
+    flex-wrap: wrap;                 
+    gap: 30px;                       /* Espacio entre columnas. */
+    padding-bottom: 20px;
+}
+
+.footer-col {
+    flex-basis: 250px;               /* Ancho base de la columna. */
+    padding: 10px;
+}
+
+.footer-col h3 {
+    color: #ff6347;                  /* Rojo tomate para títulos. */
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #333;   
+    padding-bottom: 5px;
+}
+
+.footer-nav ul {
+    list-style: none; 
+    padding: 0;
+    margin: 0;
+}
+
+.footer-nav li a {
+    color: #ccc;
+    text-decoration: none;
+    line-height: 1.8; 
+    display: block;
+    transition: color 0.3s;
+}
+
+.footer-nav li a:hover {
+    color: #ff6347; 
+}
+
+.footer-contacto p {
+    margin: 5px 0;
+    color: #ccc;
+}
+
+/* Área de Copyright que se extiende por todo el ancho */
+.copyright-area {
+    width: 100%;
+    text-align: center;
+    background-color: #000;
+    padding: 10px 0;
+}
+
+.copyright-area .copyright {
+    margin: 0;
+    font-size: 0.8em;
+    color: #666; 
+}
+
+
+/* ========================================================== */
+/* ESTILOS DE REDES SOCIALES (con imágenes) */
+/* ========================================================== */
+
+.social-links {
+    display: flex;
+    gap: 15px; 
+    margin-top: 10px;
+}
+
+.social-icon {
+    display: block; 
+    transition: transform 0.2s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.1); /* Efecto de zoom en el ícono */
+}
+
+.social-img {
+    width: 40px; /* Tamaño fijo del ícono */
+    height: 40px; 
+    vertical-align: middle; 
+    border-radius: 5px; /* Bordes suaves para la imagen si es cuadrada */
+}
+
+
+/* ========================================================== */
+/* DISEÑO RESPONSIVO */
+/* ========================================================== */
+@media (max-width: 768px) {
+    /* Ajustes para el Footer */
+    .footer-container {
+        flex-direction: column; /* Apila las columnas verticalmente */
+        align-items: center;    /* Centra el contenido */
+    }
+
+    .footer-col {
+        flex-basis: 100%;       /* Ocupa todo el ancho disponible */
+        text-align: center;     /* Centra el texto dentro de cada columna */
+        margin-bottom: 20px;
+    }
+
+    .social-links {
+        justify-content: center; /* Centra los iconos de redes sociales */
+    }
+}
